@@ -1,0 +1,8 @@
+{
+  "name": "Display Manager",
+  "uuid": "display-panel@alien",
+  "description": "Hardware-accelerated compositor extension for the Display Panel for Wayland GNOME.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.display-panel",
+  "url": "https://github.com/heloproc/display-panel-extension"
+}
