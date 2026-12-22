@@ -23,10 +23,10 @@ Settings are saved automatically and restored on login. You can also control eve
 
 ## Requirements
 
-GNOME Shell **45, 46, 47, 48, 49 or 50**
+GNOME Shell **45, 46, 47, 48, 49 50 or 51**
 
 > [!NOTE]
->Tested on GNOME 46, 48 & 50 (Debian & Fedora)
+>Tested on GNOME 46, 48, 50 & 51 (Debian & Fedora)
 
 ---
 
@@ -35,18 +35,15 @@ GNOME Shell **45, 46, 47, 48, 49 or 50**
 ### Manual
 
 ```bash
-# Clone the repo
 git clone https://github.com/heloproc/display-panel-extension.git
+cd display-panel-extension
 
-# Copy to extensions folder
-cp -r display-panel-extensio ~/.local/share/gnome-shell/extensions/display-panel@alien
+gnome-extensions pack --force \
+  --extra-source=filter.js \
+  --extra-source=shader.js \
+  --extra-source=LICENSE
 
-# Compile the GSettings schema
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/display-panel@alien/schemas/
-
-# Restart GNOME Shell (X11 ; on Wayland log out and back in)
-# Then enable the extension
-gnome-extensions enable display-panel@alien
+gnome-extensions install --force ./display-panel@alien.shell-extension.zip
 ```
 
 ---
@@ -66,7 +63,7 @@ gdbus call --session \
   --dest org.gnome.Shell \
   --object-path /org/gnome/Shell/Extensions/DisplayPanel \
   --method org.gnome.Shell.Extensions.DisplayPanel.SetBrightness \
-  0.1
+  -- -0.1
 ```
 
 Available methods: `SetBrightness`, `SetContrast`, `SetSaturation`, `SetHue`, `SetTemperature`
